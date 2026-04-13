@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  fluentd:
+    build:
+      context: ./fluentd
+      dockerfile: Dockerfile
+    ports:
+      - "24224:24224"
+      - "24224:24224/udp"
+    volumes:
+      - ./fluentd/fluent.conf:/fluentd/etc/fluent.conf:ro
+      - ./logs:/fluentd/log
+    restart: unless-stopped
