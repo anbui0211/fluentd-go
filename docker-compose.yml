@@ -2,6 +2,7 @@ version: '3.8'
 
 services:
   fluentd:
+    container_name: fluentd-go
     build:
       context: ./fluentd
       dockerfile: Dockerfile

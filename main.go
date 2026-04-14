@@ -144,7 +144,8 @@ func logsViewerHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	var allLogs []any
+	// Initialize as empty slice to avoid null JSON response
+	allLogs := []any{}
 
 	// Read and parse log files
 	for _, logFile := range logFiles {
@@ -166,6 +167,8 @@ func logsViewerHandler(w http.ResponseWriter, r *http.Request) {
 		var logEntry map[string]any
 		if err := json.Unmarshal([]byte(lines), &logEntry); err == nil {
 			allLogs = append(allLogs, logEntry)
+		} else {
+			log.Printf("Failed to parse JSON from %s: %v, content: %s", logFile, err, lines)
 		}
 	}
 
